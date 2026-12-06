@@ -1,0 +1,144 @@
+2026-12-06 21:48:43.769 +03:00 [INF] Executed DbCommand (1,258ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE DATABASE medguard;
+2026-12-06 21:48:44.579 +03:00 [INF] Executed DbCommand (60ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "AuditLogs" (
+    "Id" uuid NOT NULL,
+    "UserEmail" text NOT NULL,
+    "UserRole" text NOT NULL,
+    "Action" text NOT NULL,
+    "Details" text NOT NULL,
+    "Timestamp" timestamp with time zone NOT NULL,
+    CONSTRAINT "PK_AuditLogs" PRIMARY KEY ("Id")
+);
+2026-12-06 21:48:44.630 +03:00 [INF] Executed DbCommand (42ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "ClinicalCases" (
+    "Id" uuid NOT NULL,
+    "PatientCode" text NOT NULL,
+    "RedactedNotes" text NOT NULL,
+    "DetectedPiiCount" integer NOT NULL,
+    "MlRiskScore" double precision NOT NULL,
+    "RiskLevel" text NOT NULL,
+    "DataDriftWarning" boolean NOT NULL,
+    "ClinicalSummary" text NOT NULL,
+    "CreatedByUserId" uuid NOT NULL,
+    "CreatedAt" timestamp with time zone NOT NULL,
+    CONSTRAINT "PK_ClinicalCases" PRIMARY KEY ("Id")
+);
+2026-12-06 21:48:44.677 +03:00 [INF] Executed DbCommand (40ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" uuid NOT NULL,
+    "Email" text NOT NULL,
+    "PasswordHash" text NOT NULL,
+    "Role" text NOT NULL,
+    "CreatedAt" timestamp with time zone NOT NULL,
+    CONSTRAINT "PK_Users" PRIMARY KEY ("Id")
+);
+2026-12-06 21:48:44.715 +03:00 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
+2026-12-06 21:48:45.790 +03:00 [INF] User profile is available. Using 'C:\Users\Andrey\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-06 21:48:45.963 +03:00 [INF] Now listening on: http://localhost:5123
+2026-12-06 21:48:45.972 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-06 21:48:45.974 +03:00 [INF] Hosting environment: Development
+2026-12-06 21:48:45.982 +03:00 [INF] Content root path: C:\Projects\MedGuard\MedGuard.WebAPI
+2026-12-06 21:48:58.270 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/ - null null
+2026-12-06 21:48:58.521 +03:00 [INF] Sending file. Request path: '/index.html'. Physical path: 'C:\Projects\MedGuard\MedGuard.WebAPI\wwwroot\index.html'
+2026-12-06 21:48:58.549 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/index.html - 200 5556 text/html 274.444ms
+2026-12-06 21:48:58.698 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/app.js - null null
+2026-12-06 21:48:58.777 +03:00 [INF] Sending file. Request path: '/app.js'. Physical path: 'C:\Projects\MedGuard\MedGuard.WebAPI\wwwroot\app.js'
+2026-12-06 21:48:58.808 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/app.js - 200 4193 text/javascript 109.2222ms
+2026-12-06 21:49:00.269 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/favicon.ico - null null
+2026-12-06 21:49:00.377 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/favicon.ico - 404 0 null 108.2399ms
+2026-12-06 21:49:00.404 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5123/favicon.ico, Response status code: 404
+2026-12-06 21:49:00.420 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/favicon.ico - null null
+2026-12-06 21:49:00.448 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/favicon.ico - 404 0 null 27.8676ms
+2026-12-06 21:49:00.470 +03:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5123/favicon.ico, Response status code: 404
+2026-12-06 21:51:13.592 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5123/api/Auth/register - application/json 63
+2026-12-06 21:51:13.620 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.AuthController.Register (MedGuard.WebAPI)'
+2026-12-06 21:51:13.756 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(RegisterRequest) on controller MedGuard.WebAPI.Controllers.AuthController (MedGuard.WebAPI).
+2026-12-06 21:51:14.783 +03:00 [INF] Executed DbCommand (96ms) [Parameters=[@__request_Email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @__request_Email_0)
+2026-12-06 21:51:16.381 +03:00 [INF] Executed DbCommand (26ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("Id", "CreatedAt", "Email", "PasswordHash", "Role")
+VALUES (@p0, @p1, @p2, @p3, @p4);
+2026-12-06 21:51:16.454 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`3[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-06 21:51:16.524 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5123/api/Auth/login - application/json 63
+2026-12-06 21:51:16.533 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.AuthController.Register (MedGuard.WebAPI) in 2753.7416ms
+2026-12-06 21:51:16.562 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.AuthController.Login (MedGuard.WebAPI)'
+2026-12-06 21:51:16.566 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.AuthController.Register (MedGuard.WebAPI)'
+2026-12-06 21:51:16.595 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(LoginRequest) on controller MedGuard.WebAPI.Controllers.AuthController (MedGuard.WebAPI).
+2026-12-06 21:51:16.619 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5123/api/Auth/register - 200 null application/json; charset=utf-8 3027.1238ms
+2026-12-06 21:51:16.924 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__request_Email_0='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."CreatedAt", u."Email", u."PasswordHash", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @__request_Email_0
+LIMIT 1
+2026-12-06 21:51:17.817 +03:00 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType1`3[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-12-06 21:51:17.827 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.AuthController.Login (MedGuard.WebAPI) in 1215.8271ms
+2026-12-06 21:51:17.834 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.AuthController.Login (MedGuard.WebAPI)'
+2026-12-06 21:51:17.840 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5123/api/Auth/login - 200 null application/json; charset=utf-8 1315.6314ms
+2026-12-06 21:51:17.887 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/api/Cases - null null
+2026-12-06 21:51:18.156 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetCases (MedGuard.WebAPI)'
+2026-12-06 21:51:18.202 +03:00 [INF] Route matched with {action = "GetCases", controller = "Cases"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetCases() on controller MedGuard.WebAPI.Controllers.CasesController (MedGuard.WebAPI).
+2026-12-06 21:51:18.444 +03:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ClinicalSummary", c."CreatedAt", c."CreatedByUserId", c."DataDriftWarning", c."DetectedPiiCount", c."MlRiskScore", c."PatientCode", c."RedactedNotes", c."RiskLevel"
+FROM "ClinicalCases" AS c
+ORDER BY c."CreatedAt" DESC
+2026-12-06 21:51:18.485 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[MedGuard.Domain.Entities.ClinicalCase, MedGuard.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 21:51:18.587 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.CasesController.GetCases (MedGuard.WebAPI) in 309.4426ms
+2026-12-06 21:51:18.595 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetCases (MedGuard.WebAPI)'
+2026-12-06 21:51:18.601 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/api/Cases - 200 null application/json; charset=utf-8 713.6193ms
+2026-12-06 21:52:26.728 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5123/api/Cases/analyze - application/json 228
+2026-12-06 21:52:26.774 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.CasesController.AnalyzeCase (MedGuard.WebAPI)'
+2026-12-06 21:52:26.809 +03:00 [INF] Route matched with {action = "AnalyzeCase", controller = "Cases"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AnalyzeCase(AnalyzeCaseRequest, System.Threading.CancellationToken) on controller MedGuard.WebAPI.Controllers.CasesController (MedGuard.WebAPI).
+2026-12-06 21:52:26.928 +03:00 [INF] Start processing HTTP request POST http://127.0.0.1:8002/analyze-clinical
+2026-12-06 21:52:26.941 +03:00 [INF] Sending HTTP request POST http://127.0.0.1:8002/analyze-clinical
+2026-12-06 21:52:30.116 +03:00 [INF] Received HTTP response headers after 3166.9927ms - 200
+2026-12-06 21:52:30.123 +03:00 [INF] End processing HTTP request after 3199.7108ms - 200
+2026-12-06 21:52:30.360 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?' (DbType = Guid), @p7='?', @p8='?' (DbType = DateTime), @p9='?' (DbType = Guid), @p10='?' (DbType = Boolean), @p11='?' (DbType = Int32), @p12='?' (DbType = Double), @p13='?', @p14='?', @p15='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "Details", "Timestamp", "UserEmail", "UserRole")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+INSERT INTO "ClinicalCases" ("Id", "ClinicalSummary", "CreatedAt", "CreatedByUserId", "DataDriftWarning", "DetectedPiiCount", "MlRiskScore", "PatientCode", "RedactedNotes", "RiskLevel")
+VALUES (@p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+2026-12-06 21:52:30.414 +03:00 [INF] Executing OkObjectResult, writing value of type 'MedGuard.Domain.Entities.ClinicalCase'.
+2026-12-06 21:52:30.452 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.CasesController.AnalyzeCase (MedGuard.WebAPI) in 3634.1357ms
+2026-12-06 21:52:30.464 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/api/Cases - null null
+2026-12-06 21:52:30.467 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.CasesController.AnalyzeCase (MedGuard.WebAPI)'
+2026-12-06 21:52:30.485 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetCases (MedGuard.WebAPI)'
+2026-12-06 21:52:30.490 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5123/api/Cases/analyze - 200 null application/json; charset=utf-8 3762.1149ms
+2026-12-06 21:52:30.494 +03:00 [INF] Route matched with {action = "GetCases", controller = "Cases"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetCases() on controller MedGuard.WebAPI.Controllers.CasesController (MedGuard.WebAPI).
+2026-12-06 21:52:30.533 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ClinicalSummary", c."CreatedAt", c."CreatedByUserId", c."DataDriftWarning", c."DetectedPiiCount", c."MlRiskScore", c."PatientCode", c."RedactedNotes", c."RiskLevel"
+FROM "ClinicalCases" AS c
+ORDER BY c."CreatedAt" DESC
+2026-12-06 21:52:30.547 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[MedGuard.Domain.Entities.ClinicalCase, MedGuard.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 21:52:30.556 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.CasesController.GetCases (MedGuard.WebAPI) in 44.2323ms
+2026-12-06 21:52:30.563 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetCases (MedGuard.WebAPI)'
+2026-12-06 21:52:30.571 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/api/Cases - 200 null application/json; charset=utf-8 107.9225ms
+2026-12-06 21:55:34.105 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/api/Cases/audit-logs - null null
+2026-12-06 21:55:34.153 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetAuditLogs (MedGuard.WebAPI)'
+2026-12-06 21:55:34.180 +03:00 [INF] Route matched with {action = "GetAuditLogs", controller = "Cases"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAuditLogs() on controller MedGuard.WebAPI.Controllers.CasesController (MedGuard.WebAPI).
+2026-12-06 21:55:34.335 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."Details", a."Timestamp", a."UserEmail", a."UserRole"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+LIMIT @__p_0
+2026-12-06 21:55:34.344 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[MedGuard.Domain.Entities.AuditLog, MedGuard.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 21:55:34.361 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.CasesController.GetAuditLogs (MedGuard.WebAPI) in 164.8657ms
+2026-12-06 21:55:34.372 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetAuditLogs (MedGuard.WebAPI)'
+2026-12-06 21:55:34.376 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/api/Cases/audit-logs - 200 null application/json; charset=utf-8 270.1486ms
+2026-12-06 21:56:43.789 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5123/api/Cases/audit-logs - null null
+2026-12-06 21:56:43.869 +03:00 [INF] Executing endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetAuditLogs (MedGuard.WebAPI)'
+2026-12-06 21:56:43.925 +03:00 [INF] Route matched with {action = "GetAuditLogs", controller = "Cases"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAuditLogs() on controller MedGuard.WebAPI.Controllers.CasesController (MedGuard.WebAPI).
+2026-12-06 21:56:44.003 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."Details", a."Timestamp", a."UserEmail", a."UserRole"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+LIMIT @__p_0
+2026-12-06 21:56:44.063 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[MedGuard.Domain.Entities.AuditLog, MedGuard.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-12-06 21:56:44.082 +03:00 [INF] Executed action MedGuard.WebAPI.Controllers.CasesController.GetAuditLogs (MedGuard.WebAPI) in 112.3476ms
+2026-12-06 21:56:44.100 +03:00 [INF] Executed endpoint 'MedGuard.WebAPI.Controllers.CasesController.GetAuditLogs (MedGuard.WebAPI)'
+2026-12-06 21:56:44.128 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5123/api/Cases/audit-logs - 200 null application/json; charset=utf-8 338.6442ms
+2026-12-06 21:58:54.798 +03:00 [INF] Application is shutting down...

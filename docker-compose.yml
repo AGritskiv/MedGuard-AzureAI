@@ -1,0 +1,39 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medguard_db
+    environment:
+      POSTGRES_DB: medguard
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: StrongPassword123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ai-service:
+    build:
+      context: ./MedGuard.AI
+    container_name: medguard_ai
+    env_file:
+      - ./MedGuard.AI/.env
+    ports:
+      - "8002:8002"
+
+  webapi:
+    build:
+      context: .
+      dockerfile: MedGuard.WebAPI/Dockerfile
+    container_name: medguard_api
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=medguard;Username=admin;Password=StrongPassword123!
+      AiService__BaseUrl: http://ai-service:8002
+    ports:
+      - "5123:8080"
+    depends_on:
+      - postgres
+      - ai-service
+
+volumes:
+  postgres_data:

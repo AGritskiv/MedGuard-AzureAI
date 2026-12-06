@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGuard AzureAI — Clinical Triage & HIPAA Audit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 bg-cyan-600 rounded-lg flex items-center justify-center font-bold text-white">MG</div>
+            <h1 class="text-xl font-semibold">MedGuard <span class="text-cyan-400">AzureAI</span></h1>
+        </div>
+        <div id="userSection" class="hidden flex items-center space-x-4">
+            <span id="roleBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800"></span>
+            <span id="userEmailDisplay" class="text-sm text-slate-400"></span>
+            <button onclick="logout()" class="text-sm bg-slate-80 hover:bg-slate-700 px-3 py-1.5 rounded-md">Sign Out</button>
+        </div>
+    </header>
+
+    <main id="authView" class="flex-1 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 w-full max-w-md shadow-2xl">
+            <h2 class="text-2xl font-bold mb-2 text-center">MedGuard Clinical Portal</h2>
+            <p class="text-slate-400 text-sm text-center mb-6">HIPAA De-identification, ML Risk Scoring & Audit Logs</p>
+            <div class="space-y-4">
+                <input id="emailInput" type="email" placeholder="Email" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white">
+                <input id="passwordInput" type="password" placeholder="Password" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white">
+                <select id="roleSelect" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white">
+                    <option value="Doctor">Doctor (Clinical Analysis)</option>
+                    <option value="Auditor">Compliance Auditor (Audit Logs)</option>
+                </select>
+                <div id="authError" class="text-red-400 text-sm hidden"></div>
+                <div class="flex space-x-3 pt-2">
+                    <button onclick="handleAuth('login')" class="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-medium py-2.5 rounded-lg">Login</button>
+                    <button onclick="handleAuth('Register'.toLowerCase())" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-medium py-2.5 rounded-lg">Register</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="appView" class="hidden flex-1 max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+            <h3 class="text-sm font-semibold uppercase text-cyan-400 mb-4">New Clinical Assessment</h3>
+            <div class="space-y-3 text-sm">
+                <input id="patientCode" type="text" value="PT-2026-881" placeholder="Patient Code" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+                <textarea id="rawNotes" rows="3" placeholder="Clinical notes (try including PII like Patient John Doe, SSN 123-45-6789, or phone)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">Patient John Doe (SSN 123-45-6789, tel 555-234-5678) presents with chest pain and shortness of breath.</textarea>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="ageInput" type="number" value="68" placeholder="Age" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+                    <input id="bpInput" type="number" value="165" placeholder="Systolic BP" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+                    <input id="hrInput" type="number" value="102" placeholder="Heart Rate" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+                    <input id="glucoseInput" type="number" value="185" placeholder="Glucose" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+                </div>
+                <input id="spo2Input" type="number" value="91" placeholder="SpO2 %(" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+                <button onclick="analyzeCase()" id="analyzeBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 py-2.5 rounded-lg font-medium">De-identify & Run ML Triage</button>
+            </div>
+        </section>
+
+        <section class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col space-y-4">
+            <div class="flex space-x-2 border-b border-slate-800 pb-3">
+                <button onclick="showTab('cases')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-sm font-medium">De-identified Clinical Cases</button>
+                <button id="auditTabBtn" onclick="showTab('audit')" class="hidden px-3 py-1.5 rounded-lg bg-amber-950 text-amber-300 border border-amber-800 text-sm font-medium">HIPAA Audit Logs</button>
+            </div>
+            <div id="casesList" class="space-y-3 overflow-y-auto max-h-[65vh]"></div>
+            <div id="auditList" class="hidden space-y-2 overflow-y-auto max-h-[65vh] text-xs"></div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
